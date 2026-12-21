@@ -1,0 +1,418 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * Oyal design tokens — calm, neutral surfaces with colour reserved for data.
+ * The page is a soft neutral grey, cards are white, and separation comes from tone (not borders or heavy shadows).
+ * Accents are used for rings, bars, icon tints and selected states — never as large gradient washes.
+ */
+@theme {
+  /* Surfaces */
+  --color-bg: #f1f2f8;
+  --color-bg2: #f6f7fb; /* sheets */
+  --color-card: #ffffff;
+  --color-card2: #f1f2f8; /* chips / wells inside a white card */
+  --color-card3: #e3e5ef; /* tracks */
+  --color-line: #eaecf3;
+  --color-line2: #dcdfea;
+  --color-surface: #ffffff; /* raised chips/buttons sitting on a well or tinted card */
+  --color-on-ink: #ffffff; /* text on an ink-filled pill */
+
+  /* Text */
+  --color-ink: #111320;
+  --color-ink2: #535769;
+  --color-ink3: #868a9c;
+  --color-ink4: #c4c7d4;
+
+  /* Brand — periwinkle, matched to Oyo (sky → lilac → pink) */
+  --color-brand: #5b6bff;
+  --color-brand2: #4351e8;
+  --color-brand-soft: #eceeff;
+
+  /* Accents (solid) */
+  --color-ember: #ff7a45; /* calories, training */
+  --color-ember2: #e85d24;
+  --color-amber: #f5b02e;
+  --color-mint: #2fbf86;
+  --color-sky: #3d9cf5;
+  --color-rose: #f06aa0;
+
+  /* Soft tints */
+  --color-amber-ink: #b97c0a; /* readable amber for text on white */
+  --color-ember-soft: #fff0e8;
+  --color-amber-soft: #fff6df;
+  --color-mint-soft: #e3f6ee;
+  --color-sky-soft: #e6f2fe;
+  --color-rose-soft: #fdebf2;
+
+  /* Semantic */
+  --color-protein: #5b6bff;
+  --color-carbs: #f5b02e;
+  --color-fat: #f06aa0;
+  --color-fiber: #2fbf86;
+  --color-water: #3d9cf5;
+  --color-good: #17945f;
+  --color-warn: #e5484d;
+  --color-health: #ff375f;
+
+  --font-display: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --shadow-card: 0 1px 2px rgb(17 19 32 / 0.03), 0 6px 18px -12px rgb(60 70 140 / 0.12);
+  --shadow-float: 0 1px 3px rgb(17 19 32 / 0.06), 0 14px 36px -14px rgb(40 48 110 / 0.22);
+
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Card fills — flat pastel tones, kept as variables so dark mode can swap them wholesale. */
+:root {
+  color-scheme: light;
+  --fill-level: #eceeff;
+  --fill-rest: #edf1ff;
+  --fill-water: #eaf4fe;
+  --fill-steps: #e6f6ee;
+  --fill-scan: #eaf7f0;
+  --fill-ideas: #fff5e2;
+  --fill-hero: #eceeff;
+  --fill-avatar: linear-gradient(180deg, #d8ecff 0%, #e6e4ff 55%, #ffe1ef 100%);
+  --fill-photo: #eceeff;
+  --page-glow-a: rgb(124 196 255 / 0.2);
+  --page-glow-b: rgb(255 159 205 / 0.14);
+  --scrim: rgb(10 12 24 / 0.32);
+  --shadow-press: 0 1px 2px rgb(18 18 23 / 0.08);
+}
+
+/* Dark — neutral near-black; surfaces step up in lightness instead of relying on shadows. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0b0c12;
+  --color-bg2: #14151c;
+  --color-card: #1a1b23;
+  --color-card2: #24252f;
+  --color-card3: #2f303b;
+  --color-line: #262732;
+  --color-line2: #33343f;
+  --color-surface: #393a46;
+  --color-on-ink: #111320;
+
+  --color-ink: #f3f4f8;
+  --color-ink2: #b6b9c6;
+  --color-ink3: #838797;
+  --color-ink4: #4a4c58;
+
+  --color-brand: #8794ff;
+  --color-protein: #8794ff;
+  --color-brand2: #a7b0ff;
+  --color-brand-soft: #1f2342;
+  --color-ember2: #ff9466;
+  --color-amber-ink: #f2c25c;
+  --color-ember-soft: #33231b;
+  --color-amber-soft: #302816;
+  --color-mint-soft: #132c23;
+  --color-sky-soft: #142739;
+  --color-rose-soft: #331f29;
+  --color-good: #45cc93;
+  --color-warn: #ff6b6b;
+
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02);
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.06), 0 18px 40px -16px rgb(0 0 0 / 0.8);
+  --shadow-press: 0 0 0 1px rgb(255 255 255 / 0.04);
+
+  --fill-level: #1f2240;
+  --fill-rest: #1d2140;
+  --fill-water: #14263a;
+  --fill-steps: #13291f;
+  --fill-scan: #13291f;
+  --fill-ideas: #2c2516;
+  --fill-hero: #1f2240;
+  --fill-avatar: linear-gradient(180deg, #1e2a44 0%, #24233f 55%, #3a2335 100%);
+  --fill-photo: #1f2240;
+  --page-glow-a: rgb(124 196 255 / 0.09);
+  --page-glow-b: rgb(255 159 205 / 0.06);
+  --scrim: rgb(0 0 0 / 0.6);
+}
+:root[data-theme='dark'] .tint {
+  box-shadow: none;
+}
+:root[data-theme='dark'] .glass {
+  background: rgb(26 27 35 / 0.82);
+  border-color: rgb(255 255 255 / 0.07);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    /* The top edge is plain bg (= the status-bar colour) so there is no seam under the status bar; the wash fades in below. */
+    background:
+      linear-gradient(to bottom, var(--color-bg) 0, transparent 110px),
+      radial-gradient(80% 34% at 90% 6%, var(--page-glow-a), transparent 72%),
+      radial-gradient(70% 28% at 5% 6%, var(--page-glow-b), transparent 72%),
+      var(--color-bg);
+    background-attachment: fixed;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    overscroll-behavior-y: none;
+  }
+  button,
+  [role='button'] {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  ::selection {
+    background: rgb(91 107 255 / 0.22);
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/*
+ * Type scale (mobile). Nothing a person needs to read goes below 13px.
+ *   t-large    32/38  700   screen titles
+ *   t-title    22/28  700   sheet titles, card hero headings
+ *   t-headline 17/22  600   card titles, row titles
+ *   t-body     17/24  400   body copy
+ *   t-callout  16/22  500   secondary actions, list rows
+ *   t-sub      15/20  400   supporting text
+ *   t-foot     13/18  500   labels, meta
+ *   t-cap      12/16  600   chips, tiny labels
+ *   t-metric   40/44  700   hero numbers (tabular)
+ */
+@layer components {
+  .t-large {
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .t-title {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .t-headline {
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+  .t-body {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+  .t-callout {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+  .t-sub {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  .t-foot {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+  }
+  .t-cap {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+  .t-metric {
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Legacy helpers, mapped onto the new scale. */
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.018em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--color-ink3);
+  }
+
+  .card {
+    background: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  /* Sheets are white: cards inside them become soft grey groups, and wells nested in those flip to white. */
+  [role='dialog'] .card {
+    background: var(--color-card2);
+    box-shadow: none;
+  }
+  /* Pastel-filled cards: no stroke. The fills sit a shade deeper than the lavender page, and a soft
+     shadow in the card's own hue lifts them — separation by tone and elevation, not outlines. */
+  .tint {
+    --tint: 109 94 245;
+    position: relative;
+    isolation: isolate;
+  }
+  .tint-sky { --tint: 74 168 247; }
+  .tint-mint { --tint: 62 194 143; }
+  .tint-amber { --tint: 233 160 40; }
+  .tint-rose { --tint: 242 126 169; }
+  /* Soft halo behind Oyo on the chat page. */
+  .coach-glow {
+    background:
+      radial-gradient(45% 55% at 50% 52%, color-mix(in oklab, #8fc6ff 32%, transparent), transparent 70%),
+      radial-gradient(35% 40% at 56% 70%, color-mix(in oklab, #ff9fcd 26%, transparent), transparent 70%);
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.86);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow: var(--shadow-float);
+  }
+  .ember-glow {
+    box-shadow: none;
+  }
+  .hairline {
+    height: 1px;
+    background: var(--color-line);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 12px);
+  }
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 12px);
+  }
+  .shimmer {
+    background: linear-gradient(90deg, var(--color-card2) 0%, var(--color-card3) 50%, var(--color-card2) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  /* Soft grain for illustrated washes. */
+  .grain::after {
+    display: none;
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.35;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .float {
+    animation: float 4.5s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Unlayered on purpose: wells nested in a sheet's grey cards flip to white, and must beat the bg-card2 utility. */
+[role='dialog'] .card .bg-card2 {
+  background: var(--color-surface);
+}

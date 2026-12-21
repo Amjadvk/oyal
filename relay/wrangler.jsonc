@@ -1,0 +1,9 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "oyal-relay",
+  "main": "index.ts",
+  "compatibility_date": "2026-09-01",
+  // Always run (and therefore egress) in the US, where every supported AI provider is available.
+  "placement": { "region": "gcp:us-central1" },
+  "observability": { "enabled": true }
+}

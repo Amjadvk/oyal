@@ -1,0 +1,39 @@
+{
+  "name": "oyal",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "wrangler dev --port 8787",
+    "build": "tsc -b && vite build",
+    "preview": "npm run build && wrangler dev --port 8787",
+    "deploy": "npm run build && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply oyal-db --remote",
+    "lint": "oxlint src worker",
+    "types": "wrangler types worker/worker-configuration.d.ts",
+    "shortcut": "python3 scripts/build-shortcut.py https://oyal.amjadk.workers.dev"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@types/three": "^0.187.0",
+    "hono": "^4.13.13",
+    "motion": "^14.0.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261009.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0",
+    "wrangler": "^4.149.0"
+  }
+}
